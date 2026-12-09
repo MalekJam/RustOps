@@ -1,0 +1,77 @@
+services:
+
+  rustops:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: rustops:0.1.0
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    environment:
+      RUSTOPS_ADDRESS: "0.0.0.0:8080"
+      RUSTOPS_INTERVAL: "5"
+      RUST_LOG: "info"
+
+    restart: unless-stopped
+
+    mem_limit: 128m
+    cpus: 0.5
+
+    read_only: true
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:8080/ready
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+
+    networks:
+      - monitoring
+
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+
+    ports:
+      - "127.0.0.1:9090:9090"
+
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=7d"
+
+    depends_on:
+      rustops:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    networks:
+      - monitoring
+
+
+networks:
+  monitoring:
+    driver: bridge
+
+
+volumes:
+  prometheus-data:
