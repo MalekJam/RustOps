@@ -460,6 +460,7 @@ dependencies = [
  "sysinfo",
  "thiserror",
  "tokio",
+ "tower",
  "tracing",
  "tracing-subscriber",
 ]
