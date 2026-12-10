@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: rustops-config
+  namespace: rustops
+
+data:
+  RUSTOPS_ADDRESS: "0.0.0.0:8080"
+  RUSTOPS_INTERVAL: "5"
+  RUST_LOG: "info"

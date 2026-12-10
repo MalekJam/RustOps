@@ -1,20 +1,21 @@
 # RustOps
 
-A lightweight infrastructure monitoring service built with Rust, Docker and Prometheus.
+A lightweight infrastructure monitoring service built with Rust, Docker, Kubernetes and Prometheus.
 
 ## Features
 
-- CPU and memory monitoring
 - Asynchronous REST API
+- CPU and memory monitoring
 - Health and readiness checks
 - Prometheus metrics
-- Environment-based configuration
 - Docker and Docker Compose
+- Kubernetes deployment and scaling
+- Persistent monitoring storage
 - Unit and integration tests
 
 ## Technologies
 
-Rust, Axum, Tokio, Serde, sysinfo, Docker and Prometheus.
+Rust, Axum, Tokio, Serde, sysinfo, Docker, Kubernetes and Prometheus.
 
 ## Run locally
 
@@ -22,16 +23,33 @@ Rust, Axum, Tokio, Serde, sysinfo, Docker and Prometheus.
 cargo run
 ```
 
-## Run with Docker
+## Docker Compose
 
 ```bash
 docker compose up -d --build
 ```
 
-## Services
+## Kubernetes
 
-- RustOps: http://localhost:8080
-- Prometheus: http://localhost:9090
+Build the image and make it available to the local Kubernetes cluster:
+
+```bash
+docker build -t rustops:0.2.0 .
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/
+```
+
+Access RustOps:
+
+```bash
+kubectl port-forward service/rustops 8080:8080 -n rustops
+```
+
+Access Prometheus:
+
+```bash
+kubectl port-forward service/prometheus 9090:9090 -n rustops
+```
 
 ## Testing
 
@@ -40,8 +58,6 @@ cargo test
 cargo clippy --all-targets -- -D warnings
 ```
 
-## Status
+## Notes
 
-Under development. Kubernetes deployment and CI/CD are the next steps.
-
-System metrics represent resources visible to the operating system and are not necessarily container-specific.
+This project focuses on Rust development, containerization, Kubernetes orchestration and infrastructure monitoring. System metrics represent OS-visible resources and are not necessarily container-specific.

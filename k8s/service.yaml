@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: rustops
+  namespace: rustops
+
+  labels:
+    app: rustops
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: rustops
+
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
